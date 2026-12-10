@@ -96,7 +96,7 @@ const Footer = () => {
                 Projects{" "}
                 <p className="h-[36px] flex items-center gap-[4px] bg-[#DDF160] px-[12px] rounded-full text-[22px] font-semibold text-black ">
                   <PlusIcon className="h-[15px] w-[15px]" />
-                  10
+                  6
                 </p>
               </a>
             </motion.li>
@@ -125,6 +125,43 @@ const Footer = () => {
               <a href="#skills">Skills</a>
             </motion.li>
           </ul>
+          <div className="mt-[40px] space-y-[10px] text-[18px] text-[#ACACAC]">
+            <p>
+              <a
+                href="mailto:bhakharyash44@gmail.com"
+                className="text-white hover:underline"
+              >
+                bhakharyash44@gmail.com
+              </a>
+            </p>
+            <p>
+              <a
+                href="tel:+916355767130"
+                className="text-white hover:underline"
+              >
+                +91 63557 67130
+              </a>
+            </p>
+            <p>Surat, India</p>
+            <p className="flex gap-[20px] pt-[6px]">
+              <a
+                href="https://github.com/YashBhakhar"
+                target="_blank"
+                rel="noreferrer"
+                className="text-white hover:underline"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/yash-bhakhar"
+                target="_blank"
+                rel="noreferrer"
+                className="text-white hover:underline"
+              >
+                LinkedIn
+              </a>
+            </p>
+          </div>
         </div>
         <div
           className="flex-2/3 h-[650px] bg-[#1c1c1c] rounded-[26px] max-mobile:p-[30px] p-[50px] "
