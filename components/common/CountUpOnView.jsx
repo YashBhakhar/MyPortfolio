@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion";
 
 const CountUpOnView = ({ target, duration = 2, className = "" }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: false }); // har vaar trigger thase
+  const isInView = useInView(ref, { once: true });
   const [count, setCount] = useState(0);
 
   useEffect(() => {
@@ -24,9 +24,6 @@ const CountUpOnView = ({ target, duration = 2, className = "" }) => {
       };
 
       animationFrame = requestAnimationFrame(animate);
-    } else {
-      // viewport bahar jaye to reset
-      setCount(0);
     }
 
     return () => cancelAnimationFrame(animationFrame);

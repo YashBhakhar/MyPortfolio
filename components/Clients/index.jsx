@@ -34,8 +34,9 @@ const Clients = () => {
               <CountUpOnView target={5} duration={0.5} />+
             </p>
             <p className="max-w-[250px] text-[22px] max-main:text-lg ">
-              Happy clients who
-              <br /> trust my work
+              Years of professional
+              <br /> experience in creating
+              <br /> digital products
             </p>
           </div>
           <AnimatedButton
@@ -58,11 +59,11 @@ const Clients = () => {
           </div>
           <div className="flex z-10 text-white max-md:items-start items-end max-md:text-left text-right gap-[10px] flex-col">
             <p className="text-[120px] max-main:text-[90px] font-medium max-lg:text-[70px] leading-[normal] ">
-              <CountUpOnView target={80} duration={0.5} />%
+              <CountUpOnView target={150} duration={0.5} />K+
             </p>
             <p className="max-w-[250px] text-[22px] max-main:text-lg ">
-              Clients come back for
-              <br /> a new project
+              Users on
+              <br /> Superworks HRMS
             </p>
           </div>
           <img
@@ -75,12 +76,11 @@ const Clients = () => {
         <div className="relative h-[600px] overflow-hidden flex max-md:gap-[36px] max-md:items-start max-md:justify-start items-start justify-between flex-col max-main:h-[420px] bg-[#1c1c1c] max-md:rounded-[16px] rounded-[26px] max-md:h-[540px] max-md:px-[30px] max-md:py-[26px] px-[40px] py-[36px]">
           <div className="flex z-10 items-start text-white text-left gap-[10px] flex-col">
             <p className="text-[120px] max-main:text-[90px] font-medium max-lg:text-[70px] leading-[normal] ">
-              <CountUpOnView target={3} duration={0.5} />+
+              <CountUpOnView target={10} duration={0.5} />+
             </p>
             <p className="max-w-[250px] text-[22px] max-main:text-lg ">
-              Years of professional
-              <br /> experience in creating
-              <br /> digital products
+              Successfully
+              <br /> completed projects
             </p>
           </div>
           <AnimatedButton text="Connect" textHidden={false} href="#contact" />
@@ -94,11 +94,12 @@ const Clients = () => {
         <div className="relative h-[600px] overflow-hidden flex max-md:gap-[36px] max-md:items-start max-md:justify-start items-start justify-between flex-col max-main:h-[420px] bg-[#1c1c1c] max-md:rounded-[16px] rounded-[26px] max-md:h-[540px] max-md:px-[30px] max-md:py-[26px] px-[40px] py-[36px]">
           <div className="flex z-10 items-start text-white text-left gap-[10px] flex-col">
             <p className="text-[120px] max-main:text-[90px] font-medium max-lg:text-[70px] leading-[normal] ">
-              <CountUpOnView target={10} duration={0.5} />+
+              <CountUpOnView target={70} duration={0.5} />%
             </p>
             <p className="max-w-[250px] text-[22px] max-main:text-lg ">
-              Successfully
-              <br /> completed projects
+              Lower server load after
+              <br /> moving live payments
+              <br /> to WebSockets
             </p>
           </div>
           <AnimatedButton text="Works" textHidden={false} href="#projects" />

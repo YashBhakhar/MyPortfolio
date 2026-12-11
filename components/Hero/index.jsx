@@ -53,12 +53,12 @@ const Hero = () => {
           />
           <img
             src="/hero/helmet.webp"
-            alt="heart"
+            alt="helmet"
             className="max-mobile:hidden absolute max-lg:w-[100px] max-lg:h-[114px] w-[140px] h-[160px] max-md:-top-15 max-lg:-top-15 -top-25 max-md:right-30 max-main:right-5 right-45 animate-floatY z-20"
           />
           <img
             src="/hero/cube.webp"
-            alt="heart"
+            alt="cube"
             className="max-mobile:hidden absolute max-md:w-[80px] max-md:h-[80px] max-lg:w-[100px] max-lg:h-[100px] w-[140px] h-[140px] max-lg:-bottom-18 -bottom-22 z-20 animate-spinInfinite"
           />
         </div>

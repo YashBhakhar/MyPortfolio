@@ -1,8 +1,7 @@
 "use client";
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import ContactButton from "../common/AnimatedButton";
-import { useIsLaptop, useIsMobile } from "@/customHook/screen-hooks";
 import { projects } from "@/const/project";
 
 const textContent = ["Featured projects"];
@@ -98,61 +97,55 @@ const Projects = ({ laptop, tab, mobile }) => {
         </div>
         <div className="w-[60%] max-lg:w-full pt-[90px] px-[15px] max-main:pt-[60px] relative">
           <div className="space-y-[110px] max-lg:space-y-[70px]">
-            {projects.map((project, index) => {
-              const ref = useRef(null);
-
-              // scroll for this specific card
-              const { scrollYProgress } = useScroll({
-                target: ref,
-                offset: ["start end", "end start"], // when card enters/leaves viewport
-              });
-
-              // map scroll progress (0→1) into Y transform
-              const y = useTransform(
-                scrollYProgress,
-                [0, 1],
-                [mobile ? -100 : tab ? -120 : laptop ? -230 : -160, 50] // adjust range for depth
-              );
-
-              return (
-                <div
-                  key={project.id}
-                  ref={ref}
-                  className="relative max-mobile:mb-[60px]"
-                >
-                  {/* Project image */}
-                  <div className="rounded-[50px] max-mobile:rounded-[38px] relative max-lg:max-w-none max-mobile:h-[345px] max-lg:h-[600px] max-main:max-w-[758px] max-main:h-[760px] h-[930px] max-w-[1003px] w-full overflow-hidden max-mobile:mb-[14px] mb-[24px] bg-gray-800">
-                    <motion.img
-                      src={project.image}
-                      style={{ y }}
-                      className={` w-full max-mobile:h-[420px] max-lg:h-[850px] max-main:h-[860px] h-[1116px] will-change-transform transform-gpu bg-gradient-to-br from-gray-700 to-gray-900 flex items-center justify-center`}
-                    />
-                    <div className="flex flex-wrap absolute bottom-0 left-0 max-md:gap-[10px] gap-[14px] max-mobile:p-[30px] p-10">
-                      {project.tags.map((tag, tagIndex) => (
-                        <motion.span
-                          key={tagIndex}
-                          className="px-3 max-md:h-[32px] max-md:text-sm h-[36px] bg-[#161616] rounded-full inline-flex justify-center items-center text-[#fff]"
-                          initial={{ opacity: 0, scale: 0.8 }}
-                          whileInView={{ opacity: 1, scale: 1 }}
-                          transition={{ duration: 0.3, delay: tagIndex * 0.1 }}
-                        >
-                          {tag}
-                        </motion.span>
-                      ))}
-                    </div>
-                  </div>
-                  {/* Project details */}
-                  <div className="px-10">
-                    <p className="max-md:text-[22px] text-[30px] text-[#ACACAC]">
-                      <span className="text-white font-medium">
-                        {project.title}
-                      </span>
-                      {project.description}
-                    </p>
-                  </div>
+            {projects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="relative rounded-[32px] bg-gradient-to-br from-[#1c1c1c] to-[#2e2e2e] border border-[#333333] p-8 md:p-10 min-h-[420px] flex flex-col justify-between overflow-hidden"
+              >
+                <div>
+                  <p className="text-[#DDF160] text-[22px] font-medium">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="mt-4 text-[36px] max-md:text-[28px] font-medium leading-tight text-white">
+                    {project.name}
+                  </h3>
+                  <p className="mt-4 text-[22px] max-md:text-lg text-[#ACACAC] leading-relaxed">
+                    <span className="text-white font-medium">
+                      {project.title}{" "}
+                    </span>
+                    {project.description}
+                  </p>
                 </div>
-              );
-            })}
+                <div className="mt-8 flex flex-wrap items-center gap-[10px]">
+                  {project.tags.map((tag, tagIndex) => (
+                    <span
+                      key={tagIndex}
+                      className="px-3 h-[36px] max-md:h-[32px] max-md:text-sm bg-[#161616] rounded-full inline-flex justify-center items-center text-[#fff]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                  {project.codeUrl ? (
+                    <a
+                      href={project.codeUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="ml-auto px-4 h-[36px] bg-[#DDF160] text-black rounded-full inline-flex justify-center items-center font-medium"
+                    >
+                      View code →
+                    </a>
+                  ) : (
+                    <span className="ml-auto px-4 h-[36px] border border-[#646464] text-[#ACACAC] rounded-full inline-flex justify-center items-center">
+                      Client work
+                    </span>
+                  )}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>
