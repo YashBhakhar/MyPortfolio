@@ -96,7 +96,7 @@ const Footer = () => {
                 Projects{" "}
                 <p className="h-[36px] flex items-center gap-[4px] bg-[#DDF160] px-[12px] rounded-full text-[22px] font-semibold text-black ">
                   <PlusIcon className="h-[15px] w-[15px]" />
-                  6
+                  7
                 </p>
               </a>
             </motion.li>
